@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+/*
+ * Explicit @source paths: Tailwind v4 utilities were missing from the build (tiny ~6 KB CSS bundle),
+ * so class-based sizing never applied — inline SVG icons rendered huge. Glob detection failed under
+ * this Vite toolchain on Windows; listing files fixes scanning.
+ *
+ * When you add JSX under src/, add another @source line here (or switch to an automatic generator).
+ */
+@source '../index.html';
+@source './App.jsx';
+@source './layout/ShellLayout.jsx';
+@source './main.jsx';
+@source './pages/ChatPage.jsx';
+@source './pages/HomePage.jsx';
+@source './pages/ProfilePage.jsx';
+@source './pages/SettingsPage.jsx';
+@source './components/AnimatedTypingDots.jsx';
+@source './components/ChatWindow.jsx';
+@source './components/CollapsibleResponse.jsx';
+@source './components/EmptyState.jsx';
+@source './components/Icons.jsx';
+@source './components/MarkdownBody.jsx';
+@source './components/MessageBubble.jsx';
+@source './components/MessageInput.jsx';
+@source './components/Sidebar.jsx';
+@source './components/SidebarConversationItem.jsx';
+@source './components/Topbar.jsx';
+@source './components/UserProfileCard.jsx';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface-0: #07080d;
+  --surface-1: #10121a;
+  --surface-2: #161924;
+  --surface-glass: color-mix(in oklab, #1a1d2a 82%, transparent);
+  --stroke: rgba(255, 255, 255, 0.08);
+  --text: rgba(246, 248, 255, 0.92);
+  --muted: rgba(205, 213, 240, 0.58);
+  --accent-from: #5eead4;
+  --accent-to: #7aa2ff;
+  --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.42);
+}
+
+html:not(.dark) {
+  --surface-0: #f7f8fc;
+  --surface-1: #ffffff;
+  --surface-2: #eef1fb;
+  --surface-glass: color-mix(in oklab, #ffffff 78%, transparent);
+  --stroke: rgba(17, 24, 39, 0.08);
+  --text: rgba(17, 24, 39, 0.92);
+  --muted: rgba(55, 65, 81, 0.62);
+  --shadow-lg: 0 20px 60px rgba(15, 23, 42, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  min-height: 100dvh;
+  font-family:
+    'Instrument Sans',
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    sans-serif;
+  background-color: var(--surface-0);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100dvh;
+}
+
+::selection {
+  background: rgba(126, 196, 255, 0.28);
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  html:not(.dark) .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(17, 24, 39, 0.12);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .text-gradient-mind {
+    background: linear-gradient(120deg, var(--accent-from), var(--accent-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass-panel {
+    background: var(--surface-glass);
+    border: 1px solid var(--stroke);
+    box-shadow:
+      inset 0 1px rgba(255, 255, 255, 0.04),
+      var(--shadow-lg);
+    backdrop-filter: blur(20px);
+  }
+}
+
+@keyframes fmTypingDot {
+  0% {
+    transform: translateY(6px);
+    opacity: 0.45;
+  }
+
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(6px);
+    opacity: 0.55;
+  }
+}
+
+.fm-typing-dot {
+  animation-name: fmTypingDot;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
